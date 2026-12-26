@@ -1,0 +1,54 @@
+<launch>
+  <!-- 导航启动参数。 -->
+  <arg name="map_file" default="$(find robot_navigation)/map/map.yaml"/>
+  <arg name="simulation" default= "true"/>
+  <arg name="planner" default="rpp" doc="仅保留已验证的 RPP 局部规划器"/>
+  <arg name="localization" default="gazebo" doc="仅用于 Gazebo world 真值定位"/>
+  <arg name="gazebo_model_name" default="robot_description"/>
+  <arg name="gazebo_states_topic" default="/gazebo/model_states"/>
+  <arg name="truth_base_frame" default="base_footprint"/>
+  <!-- world 到 map 的二维偏移；yaw 用弧度表示，默认不平移、不旋转。 -->
+  <arg name="world_to_map_x" default="0.0"/>
+  <arg name="world_to_map_y" default="0.0"/>
+  <arg name="world_to_map_yaw" default="0.0"/>
+  <arg name="odom_frame" default="odom"/>
+  <arg name="open_rviz" default="true"/>
+  <arg name="record_trajectory" default="true"/>
+  <arg name="trajectory_output_dir" default="$(find robot_navigation)/output"/>
+  <arg name="trajectory_sample_period" default="0.1"/>
+  <arg name="trajectory_run_name" default="$(arg planner)"/>
+
+  <node pkg="map_server" name="map_server" type="map_server" args="$(arg map_file)">
+    <param name="frame_id" value="map"/>
+  </node>
+
+  <param name="/use_sim_time" value="$(arg simulation)"/>
+
+  <!-- Gazebo 插件负责 odom 到车体的真值变换，此处补齐固定 map 到 odom。
+       定位参数只接受保留的仿真模式，避免启动不完整的 TF 链路。 -->
+    <node pkg="robot_navigation" type="$(eval {'gazebo': 'gazebo_truth_tf.py'}[arg('localization')])" name="gazebo_truth_tf" output="screen">
+      <param name="base_frame" value="$(arg truth_base_frame)"/>
+      <param name="odom_frame" value="$(arg odom_frame)"/>
+      <param name="world_to_map_x" value="$(arg world_to_map_x)"/>
+      <param name="world_to_map_y" value="$(arg world_to_map_y)"/>
+      <param name="world_to_map_yaw" value="$(arg world_to_map_yaw)"/>
+    </node>
+  <include file="$(find robot_navigation)/launch/move_base.launch">
+    <arg name="planner" value="$(arg planner)"/>
+  </include>
+
+  <node if="$(arg record_trajectory)" pkg="robot_navigation" type="trajectory_recorder.py"
+        name="trajectory_recorder" output="screen">
+    <param name="global_plan_topic" value="/move_base/SmoothWaypointPlanner/reference_path"/>
+    <param name="gazebo_states_topic" value="$(arg gazebo_states_topic)"/>
+    <param name="gazebo_model_name" value="$(arg gazebo_model_name)"/>
+    <param name="sample_period" value="$(arg trajectory_sample_period)"/>
+    <param name="run_name" value="$(arg trajectory_run_name)"/>
+    <param name="output_dir" value="$(arg trajectory_output_dir)"/>
+  </node>
+
+  <group if="$(arg open_rviz)">
+    <node pkg="rviz" type="rviz" name="rviz" required="true" output="screen"
+          args="-d $(find robot_navigation)/rviz/navigation.rviz"/>
+  </group>
+</launch>

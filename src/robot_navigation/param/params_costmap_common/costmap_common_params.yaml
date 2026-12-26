@@ -1,0 +1,108 @@
+# 代价地图参数参考：http://wiki.ros.org/costmap_2d
+# 静态地图层参考：http://wiki.ros.org/costmap_2d/hydro/staticmap
+# 传感器障碍层参考：http://wiki.ros.org/costmap_2d/hydro/obstacles
+
+### 车体轮廓决定碰撞判定和代价地图中的占用范围。
+# 圆形轮廓可通过 robot_radius 配置半径。
+#robot_radius: 0.10
+# 当前使用车体坐标系下的顶点列表描述多边形轮廓。
+# 点坐标按 [x, y] 给出；x 向前，y 向左。
+# 顶点依次连接为闭合轮廓，顺序为后右、后左、前左、前右。
+footprint: [[-0.072, -0.074], [-0.072, 0.074], [0.072, 0.074], [0.072, -0.074]]
+### 车体轮廓决定碰撞判定和代价地图中的占用范围。
+
+# 障碍边缘的距离代价由膨胀层生成。
+# 结合已有占用格和车体轮廓，在障碍周围扩展代价。
+inflation_layer:
+  # 控制是否运行膨胀层。
+  enabled: true 
+  # 距离代价的指数衰减系数；数值越大，远离障碍后代价下降越快。
+  cost_scaling_factor: 15
+  # 障碍周围施加膨胀代价的最大距离，单位为米。
+  inflation_radius: 0.15
+
+# 从已加载地图建立静态占用层。
+static_layer:
+  # 控制是否运行静态层。
+  enabled: true
+  # 静态层接收的 OccupancyGrid 话题。
+  map_topic: map
+  # 输入地图中代表未知栅格的数值。
+  unknown_cost_value: -1
+  # 输入地图达到该占用值时标记为致命障碍。
+  lethal_cost_threshold: 100
+  # 为 true 时仅接收第一份地图，忽略后续完整地图。
+  first_map_only: false
+  # 是否同时接收 map_topic 对应的增量更新话题。
+  subscribe_to_updates: false
+  # 为 false 时将输入地图的未知区域按可通行区域处理。
+  track_unknown_space: true
+  # 为 true 时把输入栅格归为未知、自由或占用三类。
+  # 为 false 时允许保留不同等级的栅格代价。
+  trinary_costmap: true
+
+
+# 使用传感器观测更新动态障碍层。
+obstacle_layer:
+  # 控制是否运行障碍层。
+  enabled: true
+  # 登记观测源名称；每个名称需要有对应的输入配置。
+  observation_sources: scan
+  # scan 观测源的输入与更新策略。
+  scan:
+    # 该观测源实际订阅的 ROS 话题。
+    topic: scan
+    # 传感器坐标系；留空时使用消息头中的 frame_id。
+    # 以下三种消息格式均可携带传感器坐标系：
+    # LaserScan、PointCloud 和 PointCloud2。
+    sensor_frame: ""
+    # 选择当前观测源的消息类型。
+    data_type: LaserScan
+    # 历史观测保留时长，单位为秒；0 表示仅使用最新观测。
+    observation_persistence: 0.0
+    # 观测更新的时效检查阈值；0 表示不检查更新是否超时。
+    expected_update_rate: 0.0
+    # 是否沿观测射线清除已确认空闲的栅格。
+    clearing: true
+    # 是否把观测到的障碍写入代价地图。
+    marking: true
+    # 接受障碍点的高度上限，单位为米。
+    max_obstacle_height: 2.0
+    # 接受障碍点的高度下限，单位为米。
+    min_obstacle_height: 0.0
+    # 用于标记障碍的传感器距离上限，单位为米。
+    obstacle_range: 2.5
+    # 射线清除空闲区域的距离上限，单位为米。
+    raytrace_range: 3.0
+
+  # 障碍层的公共范围设置。
+  # 接受障碍点的高度上限，单位为米。
+  max_obstacle_height:  2.0
+  # 用于标记障碍的传感器距离上限，单位为米。
+  obstacle_range: 2.5
+  # 射线清除空闲区域的距离上限，单位为米。
+  raytrace_range: 3.0
+
+  # 启用未知区域跟踪后，可区分未知、空闲和占用栅格。
+  # 关闭未知区域跟踪后，未观测区域按空闲处理。
+  track_unknown_space: true
+  # 决定该层与其他层如何合并栅格代价。
+  # 0 用本层覆盖；1 取较大代价，避免自由栅格覆盖已有障碍。
+  # 其他编号的处理需按所用障碍层插件的实现核对。
+  combination_method: 1
+
+  # 下列项目供 VoxelLayer 使用，当前仅作为未启用示例保留。
+  # 体素网格在 z 方向的起始高度。
+  #origin_z: 0.0
+  # 单个体素在 z 方向的高度。
+  #z_resolution: 0.2
+  # z 方向包含的体素层数。
+  #z_voxels: 10
+  # 体素列投影为未知区域时采用的未知格数量阈值。
+  #unknown_threshold: 15
+  # 体素列投影为障碍时采用的已标记格数量阈值。
+  #mark_threshold: 0
+  # 是否输出体素网格的可视化数据。
+  #publish_voxel_map: false
+  # 是否清除机器人自身轮廓范围内的障碍格。
+  #footprint_clearing_enabled: true

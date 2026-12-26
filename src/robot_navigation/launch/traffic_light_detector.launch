@@ -1,0 +1,19 @@
+<launch>
+  <!-- 节点启动时注册动态参数，可用 rqt_reconfigure 修改 HSV 识别阈值。 -->
+  <arg name="image_topic" default="/image_raw"/>
+  <arg name="state_topic" default="/traffic_light/state"/>
+  <arg name="debug_image_topic" default="/traffic_light/debug_image"/>
+  <arg name="publish_debug" default="true"/>
+  <arg name="roi" default="[0.0, 0.0, 1.0, 1.0]"/>
+  <arg name="save_dir" default="$(env HOME)/.ros/smart-community-competition/pic"/>
+
+  <node pkg="robot_navigation" type="traffic_light_detector.py"
+        name="traffic_light_detector" output="screen">
+    <param name="image_topic" value="$(arg image_topic)"/>
+    <param name="state_topic" value="$(arg state_topic)"/>
+    <param name="debug_image_topic" value="$(arg debug_image_topic)"/>
+    <param name="publish_debug" value="$(arg publish_debug)"/>
+    <param name="roi" value="$(arg roi)" type="yaml"/>
+    <param name="save_dir" value="$(arg save_dir)"/>
+  </node>
+</launch>

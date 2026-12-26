@@ -1,0 +1,58 @@
+# 导航配置参考：http://wiki.ros.org/navigation/Tutorials
+# 机器人导航接入说明：http://wiki.ros.org/navigation/Tutorials/RobotSetup
+# move_base 参数参考：http://wiki.ros.org/move_base
+
+# 全局路线由此 pluginlib 插件生成。
+base_global_planner: "smooth_waypoint_planner/SmoothWaypointPlanner"
+
+# 局部速度指令由此 pluginlib 插件计算。
+base_local_planner: "regulated_pure_pursuit_controller/RegulatedPurePursuitController"
+
+# 局部控制循环的运行频率，单位为 Hz。
+controller_frequency: 20.0
+
+# 全局重规划频率，单位为 Hz；0 表示不进行周期性重规划。
+planner_frequency: 1.0  
+
+# 连续规划失败的重试上限；-1 表示不限次数。
+max_planning_retries: 1  
+
+# 导航空闲时是否暂停代价地图更新。
+shutdown_costmaps: false  
+
+# 登记恢复插件；是否执行仍由下面的总开关控制。
+recovery_behaviors:  
+  # 恢复插件实例名称及其参数作用域。
+  - name: 'recovery_behavior_1'  
+  # 恢复插件对应的 pluginlib 类型。
+    type: 'clear_costmap_recovery/ClearCostmapRecovery'  
+  # 恢复插件实例名称及其参数作用域。
+  - name: 'recovery_behavior_2'  
+  # 恢复插件对应的 pluginlib 类型。
+    type: 'rotate_recovery/RotateRecovery'  
+
+# 当前比赛配置关闭自动恢复，保留已经验证的任务行为。
+recovery_behavior_enabled: false
+# 默认恢复流程是否允许原地旋转；自定义恢复列表另行决定行为。
+clearing_rotation_allowed: false
+
+# 默认保守清图恢复保留的近处范围，单位为米。
+conservative_reset_dist: 3.0
+
+# 全局规划连续失败的等待容差，单位为秒。
+planner_patience: 3.0  
+# 局部控制无法生成有效指令的等待容差，单位为秒。
+controller_patience: 3.0 
+
+# 达到该位移后重置振荡计时，单位为米。
+oscillation_distance: 0.02  
+# 持续缺少有效位移的超时阈值，单位为秒。
+oscillation_timeout: 10.0 
+
+# 按恢复插件实例名设置各自参数。
+recovery_behavior_1:
+  # 清图恢复的保留范围由下方 reset_distance 决定，单位为米。
+  reset_distance: 1.0  
+recovery_behavior_2:
+  # 该实例的 reset_distance 配置，是否使用取决于对应恢复插件。
+  reset_distance: 3.0  

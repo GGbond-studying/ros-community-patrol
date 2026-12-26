@@ -1,0 +1,11 @@
+<launch>
+
+  <param name="robot_description" textfile="$(find robot_description)/urdf/robot_description.urdf" />
+  <!-- 启动机器人模型的关节状态和坐标变换发布器。 -->
+  <node pkg="tf" type="static_transform_publisher" name="base_to_link" args="0 0 0.05 0 0 0 base_footprint base_link 100" />
+  <!-- 从 robot_description 读取关节信息，输出 /joint_states。 -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+  <!-- 依据模型和关节状态发布各连杆之间的 TF。 -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+</launch>

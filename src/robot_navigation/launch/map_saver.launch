@@ -1,0 +1,5 @@
+<launch>
+  <arg name="map_output" default="$(find robot_navigation)/map/map"/>
+  <node pkg="map_server" type="map_saver" name="map_saver1" args="-f $(arg map_output)" output="screen">
+  </node>
+</launch>

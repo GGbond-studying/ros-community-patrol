@@ -1,0 +1,38 @@
+# 代价地图参数参考：http://wiki.ros.org/costmap_2d
+
+# 局部代价地图的配置作用域。
+local_costmap:
+  # 该代价地图采用的固定参考坐标系。
+  global_frame: map
+  # 用于查询机器人位置的车体坐标系。
+  robot_base_frame: base_footprint
+  # 允许 TF 的时间误差，单位为秒；超出容差时无法可靠更新位姿。
+  transform_tolerance: 0.5
+  # 代价地图内部更新的频率，单位为 Hz。
+  update_frequency: 5.0
+  # 向 RViz 发布代价地图的频率，单位为 Hz。
+  publish_frequency: 3.0
+
+  # 旧式静态地图开关；当前使用 plugins 声明地图层。
+  #static_map: false #使用plugins手动配置代价地图时，该参数无效
+  # 是否让地图窗口随机器人位置移动。
+  rolling_window: true
+  # 局部地图窗口的宽度，单位为米。
+  width: 0.8
+  # 局部地图窗口的高度，单位为米。
+  height: 0.8
+  # 每个代价栅格的边长，单位为米。
+  resolution: 0.05 
+
+  # 局部地图使用障碍层和膨胀层处理近处观测。
+  # 局部窗口保持高频更新，不另外加载静态地图层。
+  plugins:
+    # name 是配置作用域，type 是 pluginlib 导出的插件类型。
+    - {name: static_layer,      type: "costmap_2d::StaticLayer"}
+    # name 是配置作用域，type 是 pluginlib 导出的插件类型。
+    - {name: obstacle_layer,      type: "costmap_2d::ObstacleLayer"}
+    # name 是配置作用域，type 是 pluginlib 导出的插件类型。
+    - {name: inflation_layer,     type: "costmap_2d::InflationLayer"}
+  # 插件参数放在与插件 name 一致的作用域下。
+  # 各层共用的参数来自 costmap_common_params.yaml。
+

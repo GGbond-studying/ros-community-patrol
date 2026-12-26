@@ -1,0 +1,15 @@
+<sdf version="1.6">
+  <world name="electric_vehicle_3d_preview">
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://electric_vehicle_3d</uri>
+      <name>electric_vehicle_3d</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

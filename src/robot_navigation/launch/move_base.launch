@@ -1,0 +1,12 @@
+<launch>
+  <arg name="planner" default="rpp" doc="仅保留已验证的 RPP 局部规划器"/>
+  <rosparam file="$(find robot_navigation)/param/params_nav_common/move_base_params.yaml" command="load" ns="move_base"/>
+  <rosparam file="$(find robot_navigation)/param/params_nav_common/smooth_waypoint_planner_params.yaml" command="load" ns="move_base" subst_value="true"/>
+  <!-- 入口仅接受保留的规划器名称；旧名称在 launch 解析阶段报错。 -->
+  <rosparam file="$(eval {'rpp': find('robot_navigation') + '/param/params_nav_common/regulated_pure_pursuit_controller_params.yaml'}[arg('planner')])" command="load" ns="move_base"/>
+  <rosparam file="$(find robot_navigation)/param/params_costmap_common/costmap_common_params.yaml" command="load" ns="move_base/global_costmap"/>
+  <rosparam file="$(find robot_navigation)/param/params_costmap_common/costmap_common_params.yaml" command="load" ns="move_base/local_costmap"/>
+  <rosparam file="$(find robot_navigation)/param/params_costmap_common/local_costmap_params.yaml" command="load" ns="move_base"/>
+  <rosparam file="$(find robot_navigation)/param/params_costmap_common/global_costmap_params.yaml" command="load" ns="move_base"/>
+  <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen" clear_params="false"/>
+</launch>

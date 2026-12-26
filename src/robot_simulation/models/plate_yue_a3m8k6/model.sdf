@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.5"><model name="plate_yue_a3m8k6"><static>true</static><link name="link"><visual name="visual"><geometry><mesh><uri>model://plate_yue_a3m8k6/meshes/plate_yue_a3m8k6.dae</uri></mesh></geometry><material><script><uri>model://plate_yue_a3m8k6/materials/scripts</uri><uri>model://plate_yue_a3m8k6/materials/textures</uri><name>PlateYueA3m8k6</name></script></material></visual><collision name="collision"><geometry><box><size>0.095 0.0001 0.03</size></box></geometry><pose>0 0 0.015 0 0 0</pose></collision></link></model></sdf>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="person_community_01_solid">
+    <static>true</static>
+    <link name="person">
+      <visual name="solid_colored_geometry">
+        <geometry>
+          <mesh>
+            <uri>model://person_community_01_solid/meshes/person_community_01_solid.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <cast_shadows>true</cast_shadows>
+      </visual>
+      <collision name="person_envelope">
+        <pose>0 0 0.075 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.05 0.005 0.15</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

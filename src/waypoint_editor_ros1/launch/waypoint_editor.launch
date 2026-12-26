@@ -1,0 +1,22 @@
+<launch>
+  <arg name="map_yaml" default="$(find robot_navigation)/map/map.yaml"/>
+  <arg name="rviz_config" default="$(find waypoint_editor)/rviz/rviz_waypoint_editor.rviz"/>
+  <arg name="open_rviz" default="true"/>
+  <arg name="start_map_server" default="true"/>
+
+  <!-- 独立启动时由编辑器管理自身显示与地图。
+    与导航组合时，navigation.launch 使用 open_rviz:=false，
+    本入口使用 open_rviz:=true start_map_server:=false，保持单一 RViz 和 map_server。
+    组合模式禁用面板的 Load 2D Map，避免替换导航持有的地图服务。 -->
+  <group ns="waypoint_editor">
+    <param name="panel_can_manage_map_server" value="$(arg start_map_server)"/>
+  </group>
+
+  <group if="$(arg start_map_server)">
+    <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_yaml)" output="screen"/>
+  </group>
+
+  <group if="$(arg open_rviz)">
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rviz_config)" output="screen"/>
+  </group>
+</launch>

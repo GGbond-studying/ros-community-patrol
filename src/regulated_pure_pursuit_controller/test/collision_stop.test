@@ -1,0 +1,4 @@
+<launch>
+  <test test-name="collision_stop" pkg="regulated_pure_pursuit_controller"
+        type="test_collision_stop" time-limit="30.0"/>
+</launch>

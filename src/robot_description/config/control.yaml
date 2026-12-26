@@ -1,0 +1,22 @@
+# 底盘控制器的参数集中在此；是否加载由启动文件决定。
+# controllers 下按控制器名称分别组织配置。
+controllers: {
+   # base_controller 的配置项。
+   base_controller: {
+          # 选择差速底盘对应的控制器类型。
+       type: diff_controller,
+       # 控制器使用的车体参考坐标系。
+       base_frame_id: base_footprint, 
+       # 左右轮中心的距离，单位为米。
+       base_width: 0.1286,
+       # 编码器位移换算系数 ticks_meter。
+       ticks_meter: 2000, 
+       # 轮速环增益；这些配置不代表当前导航使用 PID。
+       Kp: 12, 
+       Kd: 12, 
+       Ki: 0, 
+       Ko: 50, 
+       # 速度变化的加速度上限。
+       accel_limit: 1.0 
+    }
+}

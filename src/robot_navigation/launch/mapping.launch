@@ -1,0 +1,98 @@
+<launch>
+  <!-- 离线建图入口使用 GMapping；运行时应退出导航，避免重复发布地图和 TF。 -->
+  <arg name="open_rviz" default="true"/>
+  <!-- 扫描话题与车体、里程计坐标系由这些启动参数传入。 -->
+  <arg name="scan_topic"  default="scan" />
+  <arg name="base_frame"  default="base_footprint"/>
+  <arg name="odom_frame"  default="odom"/>
+
+  <arg name="simulation" default= "true"/> 
+  <param name="/use_sim_time" value="$(arg simulation)" />
+
+  
+  <!-- 根据激光扫描和里程计生成占据栅格地图。 -->
+  <node pkg="gmapping" type="slam_gmapping" name="slam_gmapping" output="screen">
+    <!-- 用于扫描匹配的机器人基准坐标系。 -->
+    <param name="base_frame" value="$(arg base_frame)"/>
+    <!-- 激光建图所依赖的里程计坐标系。 -->
+    <param name="odom_frame" value="$(arg odom_frame)"/>
+    
+    <!-- 两次地图发布更新之间的时间间隔，单位为秒。 -->
+    <param name="map_update_interval" value="0.2"/>
+    
+    <!-- 激光量程相关设置。 -->
+    <!-- 参与建图的有效测距上限，单位为米。 -->
+    <param name="maxUrange" value="7"/>
+    <!-- 激光传感器报告的最大测距，单位为米。 -->
+    <param name="maxRange" value="8"/>
+    
+    <!-- 扫描匹配的搜索与评分设置。 -->
+    <!-- 匹配评分所用的高斯标准差。 -->
+    <param name="sigma" value="0.05"/>
+    <!-- 邻域相关搜索核的尺寸。 -->
+    <param name="kernelSize" value="1"/>
+    <!-- 平移搜索每次推进的距离。 -->
+    <param name="lstep" value="0.05"/>
+    <!-- 旋转搜索每次推进的角度，单位为弧度。 -->
+    <param name="astep" value="0.05"/>
+    <!-- 每轮扫描匹配允许的优化次数。 -->
+    <param name="iterations" value="5"/>
+    <!-- 观测似然计算采用的标准差。 -->
+    <param name="lsigma" value="0.075"/>
+    <!-- 对粒子观测似然进行平滑时使用的增益。 -->
+    <param name="ogain" value="3.0"/>
+    <!-- 扫描点跳过数量，用于减少匹配计算量。 -->
+    <param name="lskip" value="1"/>
+    <!-- 接受匹配结果所需的最低得分。 -->
+    <param name="minimumScore" value="30"/>
+    
+    <!-- 里程计平移与旋转误差的运动模型系数。 -->
+    <!-- 平移运动对平移误差的影响系数。 -->
+    <param name="srr" value="0.01"/>
+    <!-- 旋转运动对平移误差的影响系数。 -->
+    <param name="srt" value="0.02"/>
+    <!-- 平移运动对旋转误差的影响系数。 -->
+    <param name="str" value="0.01"/>
+    <!-- 旋转运动对旋转误差的影响系数。 -->
+    <param name="stt" value="0.02"/>
+    
+    <!-- 触发新一轮扫描处理的运动和时间条件。 -->
+    <!-- 累计平移达到该距离后处理新的扫描。 -->
+    <param name="linearUpdate" value="0.05"/>
+    <!-- 累计转角达到该弧度值后处理新的扫描。 -->
+    <param name="angularUpdate" value="0.1"/>
+    <!-- 超过该秒数后也触发更新，不要求运动量达到阈值。 -->
+    <param name="temporalUpdate" value="1"/>
+    
+    <!-- 粒子集合及重采样控制。 -->
+    <!-- 有效粒子比例低于该阈值时进行重采样。 -->
+    <param name="resampleThreshold" value="0.5"/>
+    <!-- 用于表示机器人位姿假设的粒子数量。 -->
+    <param name="particles" value="8"/>
+    
+    <!-- 初始地图覆盖范围，坐标单位为米。 -->
+    <param name="xmin" value="-10.0"/>
+    <param name="ymin" value="-10.0"/>
+    <param name="xmax" value="10.0"/>
+    <param name="ymax" value="10.0"/>
+    
+    <!-- 占据栅格每个单元的边长，单位为米。 -->
+    <param name="delta" value="0.05"/>
+    
+    <!-- 计算观测似然时的采样窗口与步长。 -->
+    <!-- 平移似然采样覆盖的距离范围。 -->
+    <param name="llsamplerange" value="0.01"/>
+    <!-- 平移似然采样的距离间隔。 -->
+    <param name="llsamplestep" value="0.01"/>
+    <!-- 旋转似然采样覆盖的角度范围，单位为弧度。 -->
+    <param name="lasamplerange" value="0.005"/>
+    <!-- 旋转似然采样的角度间隔，单位为弧度。 -->
+    <param name="lasamplestep" value="0.005"/>
+    
+    <!-- 将建图节点的 scan 输入连接到指定扫描话题。 -->
+    <remap from="scan" to="$(arg scan_topic)"/>
+  </node>
+
+      <node if="$(arg open_rviz)" pkg="rviz" type="rviz" name="rviz" required="true" output="screen"
+          args="-d $(find robot_navigation)/rviz/slam.rviz"/>
+</launch>

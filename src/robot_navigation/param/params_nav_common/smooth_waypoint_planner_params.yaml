@@ -1,0 +1,17 @@
+SmoothWaypointPlanner:
+  waypoint_file: "$(find robot_navigation)/config/com.csv"
+  waypoints_topic: "/waypoint_editor/waypoints_path"
+  prefer_live_waypoints: true
+  resolution: 0.05
+  # 任务开始时固定整条参考曲线，后续规划返回尚未走完的部分。
+  fixed_reference_path: true
+  # 限制最近点匹配的前向搜索范围，防止误匹配到闭合路线的末端。
+  reference_search_length: 1.0
+  min_waypoint_spacing: 0.05
+  # 距离任务点不超过 0.1 m 时，才放行下一航点的进度。
+  waypoint_reached_threshold: 0.05
+  corner_rounding_min_turn_deg: 30.0
+  # 在任务转角处保留航点约束，使车牌观察位置不被平滑过程跳过。
+  corner_blend_distance: 0.05
+  loop_waypoints: false
+  use_waypoint_sequence_goal: true

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.5"><model name="building_02"><static>true</static><link name="body"><visual name="white_perforated_shell"><geometry><mesh><uri>model://building_02/meshes/building_02.dae</uri><scale>1 1 1</scale></mesh></geometry><cast_shadows>true</cast_shadows></visual><collision name="building_footprint"><pose>0 0 0.3 0 0 0</pose><geometry><box><size>0.36 0.225 0.60</size></box></geometry></collision></link></model></sdf>

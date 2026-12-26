@@ -1,0 +1,9 @@
+* -text
+src/ultralytics/ultralytics/** linguist-vendored
+src/ultralytics/docker/** linguist-vendored
+src/ultralytics/tests/** linguist-vendored
+*.dae linguist-generated
+*.STL binary
+*.pt binary
+*.pgm binary
+*.glb binary

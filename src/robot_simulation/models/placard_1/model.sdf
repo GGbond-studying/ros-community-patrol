@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.5"><model name="placard_1"><static>true</static><link name="link"><visual name="visual"><geometry><mesh><uri>model://placard_1/meshes/placard_1.dae</uri></mesh></geometry><material><script><uri>model://placard_1/materials/scripts</uri><uri>model://placard_1/materials/textures</uri><name>Placard1</name></script></material></visual><collision name="collision"><geometry><box><size>0.05 0.005 0.15</size></box></geometry><pose>0 0 0.075 0 0 0</pose></collision></link></model></sdf>

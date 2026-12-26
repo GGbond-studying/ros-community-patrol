@@ -1,0 +1,36 @@
+RegulatedPurePursuitController:
+  odom_topic: odom
+  control_frequency: 20.0
+  transform_tolerance: 0.5
+  # 沿剩余路径最多搜索前方 1 m，避免在闭合或交叉路线中匹配到远处段。
+  max_robot_pose_search_dist: 1.0
+
+  # 使用固定的短前视距离，保留任务拐角处的跟踪方式。
+  use_velocity_scaled_lookahead_dist: false
+  lookahead_dist: 0.15
+  min_lookahead_dist: 0.15
+  max_lookahead_dist: 0.30
+
+  # 直线期望速度；转弯、近障碍及接近终点时仍由原控制逻辑限速。
+  desired_linear_vel: 0.7
+  max_angular_vel: 1.2
+  min_approach_linear_velocity: 0.04
+  goal_dist_tol: 0.05
+  goal_heading_tolerance: 0.05
+
+  # 航向偏差较大时先调整朝向，控制器不请求倒车。
+  use_rotate_to_heading: true
+  rotate_to_heading_min_angle: 0.785
+  rotate_to_heading_angular_vel: 1.2
+  max_angular_accel: 1.5
+  allow_reversing: false
+
+  # 曲率与障碍代价用于限制速度，全局参考曲线保持不变。
+  use_regulated_linear_velocity_scaling: true
+  regulated_linear_scaling_min_radius: 0.8
+  regulated_linear_scaling_min_speed: 0.04
+  use_cost_regulated_linear_velocity_scaling: true
+  inflation_cost_scaling_factor: 15.0
+  cost_scaling_dist: 0.15
+  cost_scaling_gain: 1.0
+  max_allowed_time_to_collision_up_to_carrot: 1.0

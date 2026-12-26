@@ -1,0 +1,7 @@
+<launch>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="gui" value="false"/>
+  </include>
+  <test test-name="gazebo_drive" pkg="robot_kinematic_simulator"
+        type="test_gazebo_drive.py" time-limit="90"/>
+</launch>

@@ -1,0 +1,37 @@
+!!python/object/new:dynamic_reconfigure.encoding.Config
+dictitems:
+  green_hue_max: 95
+  green_hue_min: 42
+  groups: !!python/object/new:dynamic_reconfigure.encoding.Config
+    dictitems:
+      green_hue_max: 95
+      green_hue_min: 42
+      groups: !!python/object/new:dynamic_reconfigure.encoding.Config
+        state: []
+      id: 0
+      min_pixels: 157
+      min_saturation: 161
+      min_value: 194
+      name: Default
+      parameters: !!python/object/new:dynamic_reconfigure.encoding.Config
+        state: []
+      parent: 0
+      red_hue_max: 12
+      red_hue_min: 0
+      red_wrap_hue_max: 179
+      red_wrap_hue_min: 170
+      state: true
+      type: ''
+      yellow_hue_max: 40
+      yellow_hue_min: 26
+    state: []
+  min_pixels: 157
+  min_saturation: 161
+  min_value: 194
+  red_hue_max: 12
+  red_hue_min: 0
+  red_wrap_hue_max: 179
+  red_wrap_hue_min: 170
+  yellow_hue_max: 40
+  yellow_hue_min: 26
+state: []

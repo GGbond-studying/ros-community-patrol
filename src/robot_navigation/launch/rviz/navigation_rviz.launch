@@ -1,0 +1,5 @@
+<launch>
+  <!-- 加载项目的 RViz 导航显示配置。 -->
+    <node pkg="rviz" type="rviz" name="rviz" required="true" output="screen"
+          args="-d $(find robot_navigation)/rviz/navigation.rviz"/>
+</launch>

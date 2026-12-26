@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>robot_kinematic_simulator</name>
+  <version>0.1.0</version>
+  <description>Gazebo planar differential-drive kinematics without contact dynamics.</description>
+  <maintainer email="uav@example.com">uav</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>gazebo_ros</depend>
+  <depend>roscpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>tf2_ros</depend>
+  <build_depend>gazebo_dev</build_depend>
+  <test_depend>rostest</test_depend>
+  <test_depend>gazebo_msgs</test_depend>
+  <test_depend>rospy</test_depend>
+  <export>
+    <gazebo_ros plugin_path="${prefix}/lib"/>
+  </export>
+</package>
